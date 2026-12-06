@@ -9,15 +9,26 @@ describe('Landing', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Landing],
-      providers: [provideRouter([])]
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Landing);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create and render all professional MFA Provider sections including Pricing and FAQ', () => {
     expect(component).toBeTruthy();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-hero')).toBeTruthy();
+    expect(el.querySelector('app-trust-bar')).toBeTruthy();
+    expect(el.querySelector('app-how-it-works')).toBeTruthy();
+    expect(el.querySelector('app-services')).toBeTruthy();
+    expect(el.querySelector('app-pricing')).toBeTruthy();
+    expect(el.querySelector('app-about')).toBeTruthy();
+    expect(el.querySelector('app-security-faq')).toBeTruthy();
+    expect(el.querySelector('app-final-cta')).toBeTruthy();
+    expect(el.querySelector('app-footer')).toBeTruthy();
   });
 });

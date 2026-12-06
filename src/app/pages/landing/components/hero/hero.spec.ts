@@ -9,15 +9,37 @@ describe('Hero', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Hero],
-      providers: [provideRouter([])]
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Hero);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should create and default interactive MFA preview to pending', () => {
     expect(component).toBeTruthy();
+    expect(component.previewState()).toBe('pending');
+  });
+
+  it('updates interactive MFA Push preview when clicking Approve or Deny', () => {
+    const approveBtn = fixture.nativeElement.querySelector(
+      '[data-testid="hero-mfa-approve"]',
+    ) as HTMLButtonElement;
+    approveBtn.click();
+    fixture.detectChanges();
+    expect(component.previewState()).toBe('approved');
+    expect(fixture.nativeElement.querySelector('[data-testid="hero-mfa-result-approved"]')).toBeTruthy();
+
+    component.resetPreview();
+    fixture.detectChanges();
+
+    const denyBtn = fixture.nativeElement.querySelector(
+      '[data-testid="hero-mfa-deny"]',
+    ) as HTMLButtonElement;
+    denyBtn.click();
+    fixture.detectChanges();
+    expect(component.previewState()).toBe('denied');
+    expect(fixture.nativeElement.querySelector('[data-testid="hero-mfa-result-denied"]')).toBeTruthy();
   });
 });

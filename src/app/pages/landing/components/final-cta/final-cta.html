@@ -1,0 +1,28 @@
+<section class="cta-section" aria-label="Get started with Vanguard Security">
+  <div class="cta-card">
+    <div class="cta-badge">READY FOR ZERO-TRUST IDENTITY</div>
+    <h2 class="cta-title">Deploy Phishing-Resistant MFA in Under 5 Minutes.</h2>
+    <p class="cta-sub">
+      Protect your workforce and personal vault with RS256 OIDC, Push MFA Number Matching, immutable audit logs, and one-click session revocation.
+    </p>
+    <div class="cta-actions">
+      <button
+        type="button"
+        class="btn-cta-primary"
+        (click)="navigateTo('/register', { accountType: 'company' })"
+      >
+        Start Company Free Trial
+      </button>
+      <button
+        type="button"
+        class="btn-cta-secondary"
+        (click)="navigateTo('/register', { accountType: 'individual' })"
+      >
+        Create Personal Account
+      </button>
+      <button type="button" class="btn-cta-ghost" (click)="navigateTo('/login')">
+        Sign in to Console
+      </button>
+    </div>
+  </div>
+</section>

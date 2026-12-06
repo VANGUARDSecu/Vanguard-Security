@@ -66,4 +66,16 @@
       <p class="service-desc">{{ service.description }}</p>
     </div>
   </div>
+
+  <!-- Unified Vanguard Ecosystem Strip -->
+  <div class="ecosystem-block">
+    <div class="ecosystem-label">UNIFIED ZERO-TRUST ECOSYSTEM</div>
+    <div class="ecosystem-grid">
+      <div class="ecosystem-card" *ngFor="let client of ecosystemClients">
+        <span class="eco-badge">{{ client.badge }}</span>
+        <strong class="eco-name">{{ client.name }}</strong>
+        <span class="eco-detail">{{ client.detail }}</span>
+      </div>
+    </div>
+  </div>
 </section>

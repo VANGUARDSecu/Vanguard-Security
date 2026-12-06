@@ -1,0 +1,24 @@
+<section id="how-it-works" class="how-section">
+  <div class="how-inner">
+    <div class="section-label">HOW VANGUARD WORKS</div>
+    <h2 class="section-title">Zero-trust authentication in three decisive steps.</h2>
+    <p class="section-desc">
+      Replace fragmented passwords and risky SMS codes with cryptographic identity verification from first login to emergency revocation.
+    </p>
+
+    <div class="steps-grid">
+      <article class="step-card" *ngFor="let step of steps; let i = index">
+        <div class="step-top">
+          <span class="step-num">{{ step.number }}</span>
+          <span class="step-tag">{{ step.tag }}</span>
+        </div>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-desc">{{ step.description }}</p>
+        <div class="step-footer">
+          <span class="step-dot"></span>
+          <span>{{ step.metric }}</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,35 +1,149 @@
 <section class="hero" id="home">
-  <div class="status-pill">
-    <span class="status-pill-dot"></span>
-    ENTERPRISE ZERO-TRUST SYSTEM OPERATIONAL — v1.0.0
-  </div>
+  <div class="hero-container">
+    <!-- Left Column: Enterprise MFA Value Proposition -->
+    <div class="hero-copy">
+      <div class="status-pill">
+        <span class="status-pill-dot"></span>
+        ENTERPRISE ZERO-TRUST IAM &amp; MFA PLATFORM — OPERATIONAL
+      </div>
 
-  <!-- ★ MAIN TAGLINE — BOLD ★ -->
-  <h1 class="hero-tagline">
-    <span class="line-glow">One Identity.</span>
-    <span class="line-blue">Every Access Point.</span>
-    Zero Compromise.
-  </h1>
+      <h1 class="hero-tagline">
+        <span class="line-glow">One Identity.</span>
+        <span class="line-blue">Phishing-Resistant MFA.</span>
+        Zero Compromise.
+      </h1>
 
-  <p class="hero-sub">
-    VANGUARDSecurity is a developer-first IAM platform. Centralize authentication,
-    enforce multi-factor access, and audit every login event — across web, network, and legacy systems.
-  </p>
+      <p class="hero-sub">
+        VANGUARDSecurity unifies Single Sign-On, adaptive Push MFA with Number Matching, Zero-Knowledge Password Vault, and Cloud LDAP/RADIUS gateways — protecting every app, device, and user from one zero-trust console.
+      </p>
 
-  <div class="hero-cta">
-    <button class="btn-blue-lg" (click)="navigateTo('/register')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      Get started free
-    </button>
-    <a href="#services" class="btn-outline-lg" (click)="scrollToServices($event)">
-      See what's included
-    </a>
-  </div>
+      <div class="hero-cta">
+        <button
+          type="button"
+          class="btn-blue-lg"
+          data-testid="hero-cta-register"
+          (click)="navigateTo('/register', { accountType: 'company' })"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Start Free Trial
+        </button>
+        <a
+          href="#pricing"
+          class="btn-outline-lg"
+          data-testid="hero-cta-pricing"
+          (click)="scrollToSection('pricing', $event)"
+        >
+          Explore Pricing
+        </a>
+      </div>
 
-  <div class="proto-badges">
-    <span class="proto-badge" *ngFor="let proto of protocols">{{ proto }}</span>
+      <div class="hero-metrics">
+        <div class="metric-item" *ngFor="let item of highlights">
+          <strong class="metric-val">{{ item.value }}</strong>
+          <span class="metric-label">{{ item.label }}</span>
+        </div>
+      </div>
+
+      <div class="proto-badges">
+        <span class="proto-badge" *ngFor="let proto of protocols">{{ proto }}</span>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Live Push MFA Preview -->
+    <div class="hero-visual" aria-label="Interactive Vanguard Push MFA preview">
+      <div class="mfa-device-card" data-testid="hero-mfa-preview">
+        <div class="device-topbar">
+          <div class="device-brand">
+            <span class="device-dot"></span>
+            <span>Vanguard Authenticator · Live Push MFA</span>
+          </div>
+          <span class="device-tag">RS256 · PKCE</span>
+        </div>
+
+        <div class="push-header">
+          <div class="push-icon" [class.approved]="previewState() === 'approved'" [class.denied]="previewState() === 'denied'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path *ngIf="previewState() === 'approved'" d="m9 12 2 2 4-4"/>
+              <path *ngIf="previewState() === 'denied'" d="m15 9-6 6M9 9l6 6"/>
+              <circle *ngIf="previewState() === 'pending'" cx="12" cy="11" r="2.2"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="push-title">
+              {{
+                previewState() === 'approved'
+                  ? 'Access Approved & Signed'
+                  : previewState() === 'denied'
+                    ? 'Sign-In Blocked & Logged'
+                    : 'Sign-In Approval Request'
+              }}
+            </h2>
+            <p class="push-sub">Acme Enterprise Portal · OIDC 1.0</p>
+          </div>
+        </div>
+
+        <div class="push-telemetry">
+          <div class="tele-row">
+            <span class="tele-key">Identity</span>
+            <span class="tele-val">ellen.ripley@acme.corp</span>
+          </div>
+          <div class="tele-row">
+            <span class="tele-key">Location / IP</span>
+            <span class="tele-val">Manila, PH · 203.177.42.19</span>
+          </div>
+          <div class="tele-row">
+            <span class="tele-key">Device Posture</span>
+            <span class="tele-val tele-ok">Managed Chrome · Verified</span>
+          </div>
+        </div>
+
+        @if (previewState() === 'pending') {
+          <div class="number-match-box">
+            <span class="nm-label">NUMBER MATCHING CHALLENGE</span>
+            <div class="nm-code">{{ challengeCode }}</div>
+            <span class="nm-hint">Confirm this code matches your browser prompt before approving</span>
+          </div>
+
+          <div class="push-actions">
+            <button
+              type="button"
+              class="btn-approve"
+              data-testid="hero-mfa-approve"
+              (click)="approvePreview()"
+            >
+              Approve ({{ challengeCode }})
+            </button>
+            <button
+              type="button"
+              class="btn-deny"
+              data-testid="hero-mfa-deny"
+              (click)="denyPreview()"
+            >
+              Deny &amp; Report
+            </button>
+          </div>
+        } @else if (previewState() === 'approved') {
+          <div class="preview-result preview-approved" data-testid="hero-mfa-result-approved">
+            <strong>JWT Issued via RS256 JWKS</strong>
+            <p>Short-lived OIDC authorization code exchanged. 24-hour quick-login shortcut active and recorded in audit trail.</p>
+            <button type="button" class="btn-reset-preview" (click)="resetPreview()">
+              Replay Interactive Demo
+            </button>
+          </div>
+        } @else {
+          <div class="preview-result preview-denied" data-testid="hero-mfa-result-denied">
+            <strong>Threat Blocked — Fraud Event Recorded</strong>
+            <p>Sign-in attempt terminated immediately. Security officers alerted in real-time audit log.</p>
+            <button type="button" class="btn-reset-preview" (click)="resetPreview()">
+              Replay Interactive Demo
+            </button>
+          </div>
+        }
+      </div>
+    </div>
   </div>
 </section>

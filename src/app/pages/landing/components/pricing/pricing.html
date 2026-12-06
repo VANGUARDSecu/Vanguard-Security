@@ -1,0 +1,181 @@
+<section id="pricing" class="pricing-section" aria-labelledby="pricing-heading">
+  <div class="pricing-inner">
+    <div class="section-label">TRANSPARENT PRICING</div>
+    <h2 id="pricing-heading" class="section-title">
+      Predictable Zero-Trust Security at Every Scale.
+    </h2>
+    <p class="section-desc">
+      Start free with full OIDC, 2FA, and Zero-Knowledge Vault protection. Upgrade seamlessly as your apps, team directory, and compliance retention grow.
+    </p>
+
+    <!-- Controls: Audience & Currency Switchers -->
+    <div class="pricing-controls">
+      <div class="segmented-control" role="tablist" aria-label="Account type">
+        <button
+          type="button"
+          role="tab"
+          class="seg-btn"
+          data-testid="pricing-tab-company"
+          [class.active]="audience() === 'company'"
+          [attr.aria-selected]="audience() === 'company'"
+          (click)="setAudience('company')"
+        >
+          Business &amp; Enterprise
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="seg-btn"
+          data-testid="pricing-tab-individual"
+          [class.active]="audience() === 'individual'"
+          [attr.aria-selected]="audience() === 'individual'"
+          (click)="setAudience('individual')"
+        >
+          Individual &amp; Personal
+        </button>
+      </div>
+
+      <div class="currency-toggle" role="group" aria-label="Billing currency">
+        <button
+          type="button"
+          class="curr-btn"
+          data-testid="pricing-currency-usd"
+          [class.active]="currency() === 'USD'"
+          (click)="setCurrency('USD')"
+        >
+          USD ($)
+        </button>
+        <button
+          type="button"
+          class="curr-btn"
+          data-testid="pricing-currency-php"
+          [class.active]="currency() === 'PHP'"
+          (click)="setCurrency('PHP')"
+        >
+          PHP (₱)
+        </button>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div
+      class="pricing-grid"
+      [class.pricing-grid-two]="visiblePlans().length === 2"
+      data-testid="pricing-cards-grid"
+    >
+      <article
+        class="pricing-card"
+        *ngFor="let plan of visiblePlans()"
+        [class.highlighted]="plan.highlighted"
+        [attr.data-testid]="'pricing-card-' + plan.accountType + '-' + plan.id"
+      >
+        <div class="card-top-row">
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <span class="plan-badge" *ngIf="plan.badge">{{ plan.badge }}</span>
+        </div>
+
+        <p class="plan-tagline">{{ plan.tagline }}</p>
+
+        <div class="price-block">
+          <div class="price-main">
+            <span class="price-amount">{{ formatPrimaryPrice(plan) }}</span>
+            <span class="price-cycle" *ngIf="plan.priceMonthlyUsd > 0">/ month</span>
+          </div>
+          <p class="price-sub">{{ formatSecondaryPrice(plan) }}</p>
+        </div>
+
+        <div class="quota-strip">
+          <div class="quota-pill">
+            <span class="quota-key">Apps</span>
+            <strong class="quota-val">{{ formatQuota(plan.entitlements.maxIntegratedApps) }}</strong>
+          </div>
+          <div class="quota-pill">
+            <span class="quota-key">2FA Accounts</span>
+            <strong class="quota-val">{{ formatQuota(plan.entitlements.maxTotpAccounts) }}</strong>
+          </div>
+          <div class="quota-pill">
+            <span class="quota-key">Audit Logs</span>
+            <strong class="quota-val">{{ plan.entitlements.auditRetentionDays }}d</strong>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="plan-cta"
+          [class.plan-cta-primary]="plan.highlighted"
+          [attr.data-testid]="'btn-select-' + plan.accountType + '-' + plan.id"
+          (click)="selectPlan(plan)"
+        >
+          {{ plan.ctaLabel }}
+        </button>
+
+        <ul class="feature-list">
+          <li *ngFor="let feature of plan.features">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>{{ feature }}</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Billing Trust Note -->
+    <p class="billing-footnote">
+      Powered by PayMongo secure checkout · Instant tier upgrades · Downgrade anytime with automatic remaining-cycle credit protection.
+    </p>
+
+    <!-- Feature Comparison Matrix -->
+    <div class="comparison-wrapper">
+      <button
+        type="button"
+        class="comparison-toggle"
+        data-testid="btn-toggle-comparison"
+        [attr.aria-expanded]="showComparison()"
+        (click)="toggleComparison()"
+      >
+        <span>{{ showComparison() ? 'Hide' : 'Show' }} Detailed Feature Comparison</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          [class.rotated]="showComparison()"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <div class="comparison-table-scroll" *ngIf="showComparison()" data-testid="pricing-comparison-table">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Security Capability</th>
+              <th *ngFor="let plan of visiblePlans()" [class.col-highlight]="plan.highlighted">
+                {{ plan.name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of comparisonRows()">
+              <td>
+                <span class="row-category">{{ row.category }}</span>
+                <span class="row-feature">{{ row.feature }}</span>
+              </td>
+              <td
+                *ngFor="let val of row.values; let idx = index"
+                [class.col-highlight]="visiblePlans()[idx]?.highlighted"
+                [class.val-included]="val === 'Included' || val === 'Unlimited'"
+              >
+                {{ val }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

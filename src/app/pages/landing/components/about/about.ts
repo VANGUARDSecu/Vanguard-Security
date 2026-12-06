@@ -6,15 +6,22 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './about.html',
-  styleUrls: ['./about.css']
+  styleUrls: ['./about.css'],
 })
 export class About {
-  stats = [
-    { val: '4',   key: 'industry protocols supported' },
-    { val: '1 BE', key: 'NestJS authorization server' },
-    { val: 'RLS',  key: 'row-level security enforced' },
-    { val: '3 FE', key: 'web, admin & mobile clients' },
+  readonly stats = [
+    { val: 'RS256', key: 'asymmetric JWKS token signing' },
+    { val: 'AES-256', key: 'client-side zero-knowledge vault' },
+    { val: 'RLS', key: 'PostgreSQL multi-tenant isolation' },
+    { val: '4 Apps', key: 'web, mobile, extension & gateways' },
   ];
 
-  tags = ['NestJS', 'Supabase + RLS', 'Angular', 'React Native', 'TypeScript', 'PostgreSQL'];
+  readonly tags = [
+    'OIDC 1.0 + PKCE',
+    'Supabase + RLS',
+    'NestJS Authorization Server',
+    'Angular SSR',
+    'React Native Authenticator',
+    'PayMongo Billing Engine',
+  ];
 }

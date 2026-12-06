@@ -1,0 +1,42 @@
+<section id="faq" class="faq-section" aria-labelledby="faq-heading">
+  <div class="faq-inner">
+    <div class="section-label">SECURITY &amp; BILLING FAQ</div>
+    <h2 id="faq-heading" class="section-title">Answers for Security Architects &amp; Buyers.</h2>
+    <p class="section-desc">
+      Everything you need to know about our zero-trust protocols, multi-tenant isolation, and transparent subscription plans.
+    </p>
+
+    <div class="faq-list">
+      <div
+        class="faq-item"
+        *ngFor="let item of faqs"
+        [class.open]="openId() === item.id"
+        [attr.data-testid]="'faq-item-' + item.id"
+      >
+        <button
+          type="button"
+          class="faq-trigger"
+          [attr.aria-expanded]="openId() === item.id"
+          [attr.data-testid]="'faq-trigger-' + item.id"
+          (click)="toggle(item.id)"
+        >
+          <span>{{ item.question }}</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="faq-answer" *ngIf="openId() === item.id" [attr.data-testid]="'faq-answer-' + item.id">
+          <p>{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -5,7 +5,13 @@ export interface ServiceCard {
   tag: string;
   name: string;
   description: string;
-  icon: string; // SVG path data
+  icon: string;
+}
+
+export interface EcosystemClient {
+  badge: string;
+  name: string;
+  detail: string;
 }
 
 @Component({
@@ -13,45 +19,74 @@ export interface ServiceCard {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './services.html',
-  styleUrls: ['./services.css']
+  styleUrls: ['./services.css'],
 })
 export class Services {
-  services: ServiceCard[] = [
+  readonly services: ServiceCard[] = [
     {
-      tag: 'SAML 2.0 · OIDC',
-      name: 'Single Sign-On',
-      description: 'Federated authentication for all your web apps. NestJS signs every JWT and XML assertion with PKI — passwords never leave the perimeter.',
-      icon: 'shield'
+      tag: 'SAML 2.0 · OIDC 1.0 PKCE',
+      name: 'Enterprise Single Sign-On',
+      description:
+        'Federated authentication across every internal and SaaS app. RS256 JWKS-signed tokens with seamless 24h reactivation ensure passwords never leave your perimeter.',
+      icon: 'shield',
     },
     {
-      tag: 'PUSH · TOTP · BIOMETRICS',
-      name: 'Multi-Factor Auth',
-      description: 'Out-of-band push approvals from the VANGUARDSecurity mobile app. TOTP, biometrics, and WebAuthn — all in one native authenticator.',
-      icon: 'lock'
+      tag: 'PUSH · NUMBER MATCHING · TOTP',
+      name: 'Phishing-Resistant MFA',
+      description:
+        'Stop MFA fatigue attacks with out-of-band push approvals, 2-digit number matching, RFC 6238 TOTP codes, and hardware FIDO2 / WebAuthn passkeys.',
+      icon: 'lock',
     },
     {
-      tag: 'CLOUD LDAP',
-      name: 'Legacy Directory',
-      description: 'Cloud LDAP bind endpoint resolves credentials against your central Supabase directory. NAS drives and legacy apps bind without a local AD server.',
-      icon: 'database'
+      tag: 'AES-256-GCM · ZERO-KNOWLEDGE',
+      name: 'Encrypted Credential Vault',
+      description:
+        'Client-side AES-256-GCM encryption protects personal and shared credentials with browser autofill — Vanguard servers never see plaintext secrets.',
+      icon: 'database',
     },
     {
-      tag: 'RADIUS',
-      name: 'Network Access Control',
-      description: 'Wi-Fi access points and VPN gateways authenticate through VANGUARDSecurity. No more shared network keys — every device is identifiable.',
-      icon: 'server'
+      tag: 'CLOUD LDAPS · RADIUS 802.1X',
+      name: 'Network & Legacy Gateways',
+      description:
+        'Bind VPNs, enterprise Wi-Fi access points, firewalls, and NAS appliances directly to Vanguard over Cloud LDAPS (636) and RADIUS (1812) with no local AD.',
+      icon: 'server',
     },
     {
-      tag: 'IMMUTABLE LOG',
-      name: 'Real-Time Audit Trail',
-      description: 'Every auth event, policy change, and directory sync is written to an immutable audit log. SOC 2 and compliance-ready from day one.',
-      icon: 'file'
+      tag: 'IMMUTABLE LEDGER · CSV / SIEM',
+      name: 'Forensic Audit & Killswitch',
+      description:
+        'Every login, MFA decision, and admin change is logged in real time with CSV export and a 1-click Global Killswitch for instant session revocation.',
+      icon: 'file',
     },
     {
-      tag: 'ANGULAR · REACT NATIVE',
-      name: 'Admin Console + Mobile',
-      description: 'A modular Angular dashboard for directory configuration and a React Native app for on-the-go MFA approvals and biometric unlock.',
-      icon: 'monitor'
+      tag: 'MULTI-TENANT RLS GOVERNANCE',
+      name: 'Directory & Access Governance',
+      description:
+        'Provision employees, assign apps by User Group matrices, approve access requests in real time, and enforce database-layer row-level security.',
+      icon: 'monitor',
+    },
+  ];
+
+  readonly ecosystemClients: EcosystemClient[] = [
+    {
+      badge: 'WEB CONSOLE',
+      name: 'Angular Zero-Trust Portal',
+      detail: 'Directory, App SSO, Billing, Vault & Audit Logs',
+    },
+    {
+      badge: 'MOBILE APP',
+      name: 'Vanguard Authenticator',
+      detail: '1-Tap Push MFA, Number Matching & 2FA TOTP',
+    },
+    {
+      badge: 'EXTENSION',
+      name: 'Browser Autofill Guard',
+      detail: 'Zero-Knowledge Autofill & Real-Time Vault Sync',
+    },
+    {
+      badge: 'INFRASTRUCTURE',
+      name: 'Cloud LDAP & RADIUS',
+      detail: 'VPN, Wi-Fi 802.1X & On-Prem Legacy Bind',
     },
   ];
 }

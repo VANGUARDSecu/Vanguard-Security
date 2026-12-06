@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -9,7 +9,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 /**
@@ -53,13 +53,34 @@ export const strongPasswordValidator: ValidatorFn = (
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   // Account Type Selection: 'individual' (Personal Vault) vs 'company' (Enterprise Directory)
   readonly accountType = signal<'individual' | 'company'>('individual');
+  readonly selectedPlanLabel = signal<string | null>(null);
+
+  private static readonly PLAN_LABELS: Record<string, string> = {
+    free: 'Free Starter / Trial',
+    personal_pro: 'Personal Pro ($5 / mo)',
+    business_pro: 'Business Pro ($29 / mo)',
+    enterprise: 'Enterprise Zero-Trust ($79 / mo)',
+  };
+
+  ngOnInit(): void {
+    const params = this.route.snapshot.queryParamMap;
+    const requestedType = params.get('accountType');
+    if (requestedType === 'company' || requestedType === 'individual') {
+      this.setAccountType(requestedType);
+    }
+    const requestedPlan = params.get('plan')?.toLowerCase().trim();
+    if (requestedPlan && RegisterComponent.PLAN_LABELS[requestedPlan]) {
+      this.selectedPlanLabel.set(RegisterComponent.PLAN_LABELS[requestedPlan]);
+    }
+  }
 
   // Registration Form definition
   readonly registerForm: FormGroup = this.fb.group(

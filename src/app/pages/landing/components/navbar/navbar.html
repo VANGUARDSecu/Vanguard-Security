@@ -6,7 +6,7 @@
     <span class="logo-text">VANGUARD <span>Security</span></span>
   </a>
 
-  <ul class="nav-links">
+  <ul class="nav-links" [class.mobile-open]="mobileMenuOpen">
     <li *ngFor="let link of navLinks">
       <a
         [href]="link.href"
@@ -28,16 +28,27 @@
       <span class="guide-q-mark" aria-hidden="true">?</span>
       <span>Guide</span>
     </button>
-    <button class="btn-ghost-sm" (click)="navigateTo('/login')">Sign in</button>
-    <button class="btn-blue-sm" (click)="navigateTo('/register')">
+    <button type="button" class="btn-ghost-sm" (click)="navigateTo('/login')">Sign in</button>
+    <button type="button" class="btn-blue-sm" (click)="navigateTo('/register')">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
         <circle cx="9" cy="7" r="4"/>
         <line x1="19" y1="8" x2="19" y2="14"/>
         <line x1="22" y1="11" x2="16" y2="11"/>
       </svg>
-      Register
+      Get Started
+    </button>
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMobileMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
   </div>
 </nav>

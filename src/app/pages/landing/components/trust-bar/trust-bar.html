@@ -1,0 +1,14 @@
+<section class="trust-bar" aria-label="Security and compliance standards">
+  <div class="trust-inner">
+    <p class="trust-caption">ENGINEERED FOR REGULATED ENTERPRISES &amp; ZERO-TRUST SECURITY TEAMS</p>
+    <div class="trust-grid">
+      <div class="trust-item" *ngFor="let item of badges">
+        <span class="trust-code">{{ item.code }}</span>
+        <div class="trust-text">
+          <strong class="trust-label">{{ item.label }}</strong>
+          <span class="trust-detail">{{ item.detail }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

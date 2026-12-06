@@ -8,34 +8,43 @@
         <span class="footer-logo-text">VANGUARD <span>Security</span></span>
       </div>
       <p class="footer-desc">
-        Zero trust architecture for modern engineering teams. Protect your infrastructure from edge to core.
+        Zero-trust identity, phishing-resistant MFA, and zero-knowledge credential security for modern engineering teams and individuals.
       </p>
       <div class="footer-social">
-        <a href="#" class="social-btn">X</a>
-        <a href="#" class="social-btn">GH</a>
-        <a href="#" class="social-btn">IN</a>
-        <a href="#" class="social-btn">YT</a>
+        <a href="#home" class="social-btn" aria-label="Vanguard Home">VG</a>
+        <a href="#pricing" class="social-btn" aria-label="Pricing">$</a>
+        <a href="#about" class="social-btn" aria-label="Security">SEC</a>
+        <a href="#faq" class="social-btn" aria-label="FAQ">FAQ</a>
       </div>
     </div>
 
     <div class="footer-links-group">
       <h4>Product</h4>
       <ul>
-        <li *ngFor="let link of productLinks"><a [href]="link.href">{{ link.label }}</a></li>
+        <li *ngFor="let link of productLinks">
+          <a *ngIf="link.href" [href]="link.href">{{ link.label }}</a>
+          <a *ngIf="link.route" [routerLink]="link.route">{{ link.label }}</a>
+        </li>
       </ul>
     </div>
 
     <div class="footer-links-group">
-      <h4>Developers</h4>
+      <h4>Platform</h4>
       <ul>
-        <li *ngFor="let link of devLinks"><a [href]="link.href">{{ link.label }}</a></li>
+        <li *ngFor="let link of devLinks">
+          <a *ngIf="link.href" [href]="link.href">{{ link.label }}</a>
+          <a *ngIf="link.route" [routerLink]="link.route">{{ link.label }}</a>
+        </li>
       </ul>
     </div>
 
     <div class="footer-links-group">
-      <h4>Company</h4>
+      <h4>Trust &amp; Access</h4>
       <ul>
-        <li *ngFor="let link of companyLinks"><a [href]="link.href">{{ link.label }}</a></li>
+        <li *ngFor="let link of companyLinks">
+          <a *ngIf="link.href" [href]="link.href">{{ link.label }}</a>
+          <a *ngIf="link.route" [routerLink]="link.route">{{ link.label }}</a>
+        </li>
       </ul>
     </div>
   </div>
@@ -45,8 +54,8 @@
       &copy; {{ currentYear }} VANGUARD Security Inc. All rights reserved.
     </div>
     <div class="footer-legal">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
+      <a href="#about">Zero-Trust Guarantee</a>
+      <a href="#faq">Security FAQ</a>
     </div>
   </div>
 </footer>

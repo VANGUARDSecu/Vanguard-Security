@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RegisterComponent } from './register.component';
 
 describe('RegisterComponent', () => {
@@ -89,5 +90,20 @@ describe('RegisterComponent', () => {
     component.setAccountType('individual');
     expect(component.accountType()).toBe('individual');
     expect(component.registerForm.get('companyName')?.hasError('required')).toBeFalsy();
+  });
+
+  it('preselects company accountType and displays selected plan pill from Pricing queryParams', () => {
+    const route = TestBed.inject(ActivatedRoute);
+    vi.spyOn(route.snapshot, 'queryParamMap', 'get').mockReturnValue(
+      convertToParamMap({ accountType: 'company', plan: 'business_pro' }),
+    );
+
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    expect(component.accountType()).toBe('company');
+    expect(component.selectedPlanLabel()).toBe('Business Pro ($29 / mo)');
+    const pill = fixture.nativeElement.querySelector('[data-testid="register-selected-plan-pill"]');
+    expect(pill?.textContent).toContain('Business Pro ($29 / mo)');
   });
 });

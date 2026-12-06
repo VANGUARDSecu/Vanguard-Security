@@ -32,6 +32,11 @@
         </div>
         <h2 class="card-title">Create Account</h2>
         <p class="card-subtitle">{{ accountType() === 'individual' ? 'Set up your personal password vault, 2FA authenticator & credentials' : 'Set up your organization\'s secure enterprise directory & SSO' }}</p>
+        @if (selectedPlanLabel(); as planLabel) {
+          <span class="selected-plan-pill" data-testid="register-selected-plan-pill">
+            Selected Plan: {{ planLabel }}
+          </span>
+        }
       </div>
 
       <div class="header-divider"></div>
